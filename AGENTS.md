@@ -17,6 +17,7 @@ This repository holds HUDs for GripForge. A HUD is **always a React component in
 5. Theme colors: `--gf-text`, `--gf-muted`, `--gf-panel`, `--gf-border`, `--gf-line`, `--gf-accent`, `--gf-accent-text`,
    font `--gf-font`. Any other color is a setting.
 6. Each notable element has a stable `data-gf-id`. Do not rename them from one version to the next.
+   Optional: in `i18n/<lang>.json`, the reserved key `studio` (`elements`, `scenarios`, `settings`) gives them a readable title. The HUD never reads it.
 7. Imports: relative files, and only the packages listed in `ALLOWED` of `scripts/check.mjs`.
 8. No network, storage, `eval`, or access to the page around. Images, fonts and sounds live in the folder.
 9. `preview.json` has at least one scenario that shows the HUD alive.

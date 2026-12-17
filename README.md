@@ -40,6 +40,7 @@ To make your own HUD, copy `huds/empty` to `huds/my-hud`, then change `id` in it
 | `index.tsx` | the component (required) |
 | `style.css` | its styles |
 | `i18n/en.json`, `i18n/fr.json` | its texts, one file per language |
+| `studio` key of these files | clear names for the GripForge studio (optional): `{ "elements": { "<data-gf-id>": "Title" }, "scenarios": { "<name>": "Title" }, "settings": { "<prop, value or CSS variable>": "Title" } }` |
 | `preview.json` | example values, played on its page and in its thumbnail |
 | `thumbnail.webp` | your own thumbnail (optional) |
 | `LICENSE` | the license of your HUD |
