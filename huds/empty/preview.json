@@ -1,0 +1,8 @@
+{
+  "scenarios": {
+    "playing": { "steps": [
+      { "at": 0, "values": { "score": 120 } },
+      { "at": 2, "values": { "score": 350 } }
+    ] }
+  }
+}

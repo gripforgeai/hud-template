@@ -1,0 +1,30 @@
+{
+  "id": "example.hud.health",
+  "version": "1.0.0",
+  "source": { "license": "MIT", "author": { "name": "Your name" } },
+  "compat": { "react": "^19", "core.webui": "^1" },
+  "kits": {
+    "hud": {
+      "export": "HealthBar",
+      "layer": "hud",
+      "placement": "free",
+      "props": {
+        "position": { "type": "enum", "values": ["bottom-left", "bottom-right", "top-left", "top-right"], "default": "bottom-left", "description": "Corner of the screen." },
+        "size": { "type": "number", "default": 1, "min": 0.5, "max": 2, "step": 0.1, "description": "Scale of the bar." },
+        "label": { "type": "string", "i18n": true, "default": "health", "description": "Title: a key of i18n/<lang>.json, or a text." },
+        "color": { "type": "color", "default": "#e5484d", "description": "Color of the bar." }
+      },
+      "values": {
+        "health": { "type": "number", "default": 100, "description": "Current health, sent by the game." },
+        "max": { "type": "number", "default": 100, "description": "Maximum health." },
+        "potions": { "type": "integer", "default": 0, "description": "Potions left." }
+      },
+      "triggers": {
+        "drink": { "description": "The player clicked the potion button." }
+      },
+      "cssVars": {
+        "--health-panel": { "default": "var(--gf-panel)", "description": "Background of the panel." }
+      }
+    }
+  }
+}

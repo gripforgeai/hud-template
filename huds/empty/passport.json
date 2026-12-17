@@ -1,0 +1,20 @@
+{
+  "id": "example.hud.empty",
+  "version": "1.0.0",
+  "source": { "license": "MIT", "author": { "name": "Your name" } },
+  "compat": { "react": "^19", "core.webui": "^1" },
+  "kits": {
+    "hud": {
+      "export": "MyHud",
+      "layer": "hud",
+      "placement": "free",
+      "props": {
+        "color": { "type": "color", "default": "#4f8cff", "description": "Color of the edge." }
+      },
+      "values": {
+        "score": { "type": "integer", "default": 0, "description": "Score, sent by the game." }
+      },
+      "triggers": {}
+    }
+  }
+}

@@ -1,0 +1,13 @@
+/* Sizes: always calc(N * var(--gf-px)), N in pixels of a 1920 x 1080 screen.
+   Tailles : toujours calc(N * var(--gf-px)), N en pixels d'un écran 1920 x 1080. */
+.my-hud {
+  position: fixed;
+  top: calc(40 * var(--gf-px));
+  left: calc(40 * var(--gf-px));
+  padding: calc(14 * var(--gf-px)) calc(22 * var(--gf-px));
+  border-left: calc(6 * var(--gf-px)) solid;
+  background: var(--gf-panel);
+  color: var(--gf-text);
+  font-family: var(--gf-font);
+  font-size: calc(28 * var(--gf-px));
+}

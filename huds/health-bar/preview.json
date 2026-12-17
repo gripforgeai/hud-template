@@ -1,0 +1,10 @@
+{
+  "scenarios": {
+    "wounded": { "steps": [
+      { "at": 0, "values": { "health": 72, "max": 100, "potions": 3 } },
+      { "at": 2, "values": { "health": 45 } },
+      { "at": 4, "values": { "health": 18 } }
+    ] },
+    "full": { "props": { "position": "top-left" }, "steps": [{ "at": 0, "values": { "health": 100, "max": 100, "potions": 0 } }] }
+  }
+}

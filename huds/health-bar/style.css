@@ -1,0 +1,27 @@
+/* Sizes: always calc(N * var(--gf-px)). N is in pixels of a 1920 x 1080 screen: the HUD then fits every screen.
+   Tailles : toujours calc(N * var(--gf-px)). N est en pixels d'un écran 1920 x 1080 : le HUD suit tous les écrans. */
+.health {
+  --u: calc(var(--gf-px) * var(--health-size, 1));
+  position: fixed;
+  box-sizing: border-box;
+  width: calc(420 * var(--u));
+  padding: calc(16 * var(--u));
+  border: calc(1 * var(--u)) solid var(--gf-border);
+  border-radius: calc(12 * var(--u));
+  background: var(--health-panel, var(--gf-panel));
+  color: var(--gf-text);
+  font-family: var(--gf-font);
+  font-size: calc(22 * var(--u));
+}
+.health-bottom-left { left: calc(40 * var(--gf-px)); bottom: calc(40 * var(--gf-px)); }
+.health-bottom-right { right: calc(40 * var(--gf-px)); bottom: calc(40 * var(--gf-px)); }
+.health-top-left { left: calc(40 * var(--gf-px)); top: calc(40 * var(--gf-px)); }
+.health-top-right { right: calc(40 * var(--gf-px)); top: calc(40 * var(--gf-px)); }
+.health-title { display: flex; align-items: center; gap: calc(10 * var(--u)); }
+.health-title strong { margin-left: auto; }
+.health-icon { width: calc(26 * var(--u)); height: calc(26 * var(--u)); color: var(--health-color); fill: currentColor; }
+.health-track { height: calc(18 * var(--u)); margin-top: calc(12 * var(--u)); border-radius: calc(9 * var(--u)); background: var(--gf-line); overflow: hidden; }
+.health-fill { height: 100%; border-radius: inherit; background: var(--health-color); transition: width 0.3s; }
+.health-low .health-fill { animation: health-pulse 0.8s infinite alternate; }
+.health-button { margin-top: calc(14 * var(--u)); padding: calc(8 * var(--u)) calc(16 * var(--u)); border: 0; border-radius: calc(8 * var(--u)); background: var(--gf-accent); color: var(--gf-accent-text); font: inherit; cursor: pointer; }
+@keyframes health-pulse { to { opacity: 0.45; } }

@@ -1,0 +1,108 @@
+# GripForge HUD template
+
+A HUD is what is drawn over a game: health bar, dialogue, minimap, menu. On [GripForge](https://gripforge.ai), a HUD is
+**always a React component in a ZIP**. This repository gives you two of them, ready to import:
+
+| Folder | What it is |
+| --- | --- |
+| `huds/empty` | the smallest HUD: start from here |
+| `huds/health-bar` | a commented example: settings, live values, a button, two languages |
+
+> Importing HUDs opens with the next version of GripForge. You can already write and preview yours here.
+
+[Version française](#en-français)
+
+## Without installing anything
+
+Download a ZIP, change the files, zip the folder again, import it on GripForge (category HUD). GripForge checks it and
+builds it for you. The commands below only make writing more comfortable.
+
+## With this repository
+
+You need [Node.js](https://nodejs.org) 22 or newer.
+
+```bash
+npm install
+npm run dev                 # shows huds/health-bar, rebuilt at each save
+npm run dev -- empty        # shows another one
+npm run check               # the same rules as the import
+npm test
+npm run zip                 # makes dist/empty.zip and dist/health-bar.zip
+```
+
+To make your own HUD, copy `huds/empty` to `huds/my-hud`, then change `id` in its `passport.json`.
+
+## What a HUD contains
+
+| File | Role |
+| --- | --- |
+| `passport.json` | identity, and everything the HUD expects from the game (required) |
+| `index.tsx` | the component (required) |
+| `style.css` | its styles |
+| `i18n/en.json`, `i18n/fr.json` | its texts, one file per language |
+| `preview.json` | example values, played on its page and in its thumbnail |
+| `thumbnail.webp` | your own thumbnail (optional) |
+| `LICENSE` | the license of your HUD |
+
+## How it is connected to the game
+
+```tsx
+export function HealthBar({ config, values, t, lang, trigger }) { … }
+```
+
+- `config`: the settings, chosen once by the maker of the game (`props` of the passport).
+- `values`: the values of the game, live (`values` of the passport).
+- `t('key')`: a translated text. `["{count} potion", "{count} potions"]` gives the singular and the plural.
+- `trigger('name')`: tells the game that something happened (`triggers` of the passport).
+
+**Sizes** are written `calc(N * var(--gf-px))`, where N is in pixels of a 1920 x 1080 screen. The HUD then keeps its
+proportions on every screen.
+
+## What is refused
+
+- a ZIP without `passport.json` or `index.tsx`, or with pictures only;
+- a package that is not in this list: `clsx`, `d3-ease`, `d3-scale`, `d3-shape`, `lucide-react`, `motion`,
+  `react-colorful`, `zustand` (React 19 is provided);
+- network, browser storage, `eval`, access to the page around the HUD, remote images or fonts;
+- more than 20 MB zipped, 400 files, 10 MB per file or 50 MB unzipped.
+
+A HUD runs on other people's computers: on the site it plays in a closed frame, and no install script is ever run.
+
+---
+
+## En français
+
+Un HUD est ce qui s'affiche par-dessus un jeu : barre de vie, dialogue, mini-carte, menu. Sur
+[GripForge](https://gripforge.ai), un HUD est **toujours un composant React dans un ZIP**. Ce dépôt en donne deux, prêts à
+importer : `huds/empty` (le plus petit possible, pour commencer) et `huds/health-bar` (un exemple commenté).
+
+> L'import des HUD ouvre avec la prochaine version de GripForge. Vous pouvez déjà écrire et voir le vôtre ici.
+
+**Sans rien installer** : téléchargez un ZIP, changez les fichiers, recompressez le dossier, importez-le sur GripForge
+(catégorie HUD). GripForge le contrôle et le construit pour vous.
+
+**Avec ce dépôt** (Node.js 22 ou plus récent) :
+
+```bash
+npm install
+npm run dev                 # montre huds/health-bar, reconstruit à chaque enregistrement
+npm run dev -- empty        # en montre un autre
+npm run check               # les mêmes règles que l'import
+npm test
+npm run zip                 # fabrique dist/empty.zip et dist/health-bar.zip
+```
+
+Pour créer le vôtre, copiez `huds/empty` vers `huds/mon-hud`, puis changez `id` dans son `passport.json`.
+
+**Le branchement au jeu** : `config` (les réglages), `values` (les valeurs du jeu, en direct), `t('clé')` (un texte
+traduit), `trigger('nom')` (prévenir le jeu). Tout est déclaré dans `passport.json`.
+
+**Les tailles** s'écrivent `calc(N * var(--gf-px))`, N en pixels d'un écran 1920 x 1080 : le HUD garde ses proportions sur
+tous les écrans.
+
+**Ce qui est refusé** : un ZIP sans `passport.json` ni `index.tsx`, des images seules, un paquet hors de la liste
+ci-dessus, le réseau, la mémoire du navigateur, `eval`, les fichiers distants.
+
+## License
+
+[MIT](LICENSE). Change it for your own HUDs if you wish. / Changez-la pour vos propres HUD si vous le souhaitez.
