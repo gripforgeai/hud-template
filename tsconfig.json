@@ -6,6 +6,7 @@
     "jsx": "react-jsx",
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "strict": true,
+    "paths": { "@gripforgeai/styleguide": ["./styleguide/index.d.ts"] },
     "noEmit": true,
     "skipLibCheck": true,
     "noUncheckedSideEffectImports": false

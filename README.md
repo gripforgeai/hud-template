@@ -56,14 +56,50 @@ export function HealthBar({ config, values, t, lang, trigger }) { … }
 - `t('key')`: a translated text. `["{count} potion", "{count} potions"]` gives the singular and the plural.
 - `trigger('name')`: tells the game that something happened (`triggers` of the passport).
 
+**Ready-made parts** come from the GripForge styleguide, which the game and the site provide: bars, buttons, cards, lists,
+keys, windows… They are optional. Use them when you want your HUD to follow the theme of the game:
+
+```tsx
+import { GFMeter } from '@gripforgeai/styleguide'
+```
+
+declared in `kits.hud` of `passport.json` (this UUID is the same for everyone):
+
+```json
+"uses": { "@gripforgeai/styleguide": { "asset": "00000000-0000-4000-8000-0000000c0003", "version": "^2" } }
+```
+
+To draw everything yourself, write `"design": "free"` in `kits.hud` (`"styleguide"` otherwise): no styleguide, no theme,
+your own look. The sizes still use `--gf-px`.
+
+The whole list, with the settings of each, is in [`styleguide/index.d.ts`](styleguide/index.d.ts).
+
 **Sizes** are written `calc(N * var(--gf-px))`, where N is in pixels of a 1920 x 1080 screen. The HUD then keeps its
 proportions on every screen.
+
+## Use another HUD
+
+A HUD can import the components of another one, if its author wrote `"library": true` in `kits.hud`. Declare it in `uses`, by
+the UUID of its asset, with a short name of your choice. The simplest way: add it in the HUD studio of GripForge, which writes
+the UUID for you:
+
+```json
+"uses": { "bars": { "asset": "UUID", "version": "^1" } }
+```
+
+```tsx
+import { Gauge } from 'bars'
+```
+
+Never copy it into your ZIP: only its UUID travels, and the game must have it too. The studio of the site writes all this for
+you. `npm run check` and `npm run dev` of this repository do not know your other HUDs: check such a HUD on the site.
 
 ## What is refused
 
 - a ZIP without `passport.json` or `index.tsx`, or with pictures only;
 - a package that is not in this list: `clsx`, `d3-ease`, `d3-scale`, `d3-shape`, `lucide-react`, `motion`,
-  `react-colorful`, `zustand` (React 19 is provided);
+  `react-colorful`, `zustand` (React 19 and `@gripforgeai/styleguide` are provided);
+- a styleguide component that does not exist;
 - network, browser storage, `eval`, access to the page around the HUD, remote images or fonts;
 - more than 20 MB zipped, 400 files, 10 MB per file or 50 MB unzipped.
 
@@ -98,11 +134,22 @@ Pour créer le vôtre, copiez `huds/empty` vers `huds/mon-hud`, puis changez `id
 **Le branchement au jeu** : `config` (les réglages), `values` (les valeurs du jeu, en direct), `t('clé')` (un texte
 traduit), `trigger('nom')` (prévenir le jeu). Tout est déclaré dans `passport.json`.
 
+**Des éléments tout prêts** viennent du styleguide GripForge, fourni par le jeu et le site : barres, boutons, cartes, listes,
+touches, fenêtres… Ils sont facultatifs : avec eux, votre HUD suit le thème du jeu. Pour tout dessiner vous-même,
+écrivez `"design": "free"` dans `kits.hud` (`"styleguide"` sinon) ; seules les tailles gardent `--gf-px`. Avec eux : `import { GFMeter } from
+'@gripforgeai/styleguide'`, déclaré dans `uses` de `kits.hud`, comme dans les exemples. La
+liste complète est dans [`styleguide/index.d.ts`](styleguide/index.d.ts).
+
 **Les tailles** s'écrivent `calc(N * var(--gf-px))`, N en pixels d'un écran 1920 x 1080 : le HUD garde ses proportions sur
 tous les écrans.
 
 **Ce qui est refusé** : un ZIP sans `passport.json` ni `index.tsx`, des images seules, un paquet hors de la liste
 ci-dessus, le réseau, la mémoire du navigateur, `eval`, les fichiers distants.
+
+**Utiliser un autre HUD.** Si son auteur a écrit `"library": true`, ajoutez-le dans `uses` par
+l'UUID de son asset, avec un nom court : `"bars": { "asset": "UUID", "version": "^1" }`, puis `import { Gauge } from 'bars'`.
+Il n'est jamais recopié dans votre ZIP ; le jeu doit l'avoir aussi. Ce dépôt ne
+connaît pas vos autres HUD : vérifiez sur le site.
 
 ## License
 

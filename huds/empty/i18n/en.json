@@ -1,1 +1,16 @@
-{ "score": "Score" }
+{
+  "score": "Score",
+  "studio": {
+    "elements": {
+      "panel": "Panel",
+      "score": "Score"
+    },
+    "settings": {
+      "color": "Color",
+      "score": "Score"
+    },
+    "scenarios": {
+      "playing": "Playing"
+    }
+  }
+}

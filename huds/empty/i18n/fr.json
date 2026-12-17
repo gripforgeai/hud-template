@@ -1,1 +1,20 @@
-{ "score": "Score" }
+{
+  "score": "Score",
+  "studio": {
+    "elements": {
+      "panel": "Panneau",
+      "score": "Score"
+    },
+    "settings": {
+      "color": "Couleur",
+      "score": "Score"
+    },
+    "help": {
+      "color": "Couleur du bord.",
+      "score": "Score, envoyé par le jeu."
+    },
+    "scenarios": {
+      "playing": "En jeu"
+    }
+  }
+}
