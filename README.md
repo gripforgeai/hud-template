@@ -8,7 +8,7 @@ A HUD is what is drawn over a game: health bar, dialogue, minimap, menu. On [Gri
 | `huds/empty` | the smallest HUD: start from here |
 | `huds/health-bar` | a commented example: settings, live values, a button, two languages |
 
-> Importing HUDs opens with the next version of GripForge. You can already write and preview yours here.
+> Import your HUD on GripForge (category HUD). A HUD can use other published HUDs: see [Use another HUD](#use-another-hud).
 
 [Version française](#en-français)
 
@@ -79,7 +79,7 @@ proportions on every screen.
 
 ## Use another HUD
 
-A HUD can import the components of another one, if its author wrote `"library": true` in `kits.hud`. Declare it in `uses`, by
+A HUD can import the components of any other published HUD (or one of your workspace). Declare it in `uses`, by
 the UUID of its asset, with a short name of your choice. The simplest way: add it in the HUD studio of GripForge, which writes
 the UUID for you:
 
@@ -91,8 +91,10 @@ the UUID for you:
 import { Gauge } from 'bars'
 ```
 
-Never copy it into your ZIP: only its UUID travels, and the game must have it too. The studio of the site writes all this for
-you. `npm run check` and `npm run dev` of this repository do not know your other HUDs: check such a HUD on the site.
+Never copy it into your ZIP: only its UUID travels. When GripForge builds your HUD, it puts the exact version of each HUD
+you use in a `hud_modules/` folder (like `node_modules`) and bundles it into your HUD: the game needs nothing else. An import
+not declared in `uses` fails the build. The version stays fixed until you click « Update » on the site. The studio of the
+site writes all this for you. `npm run check` and `npm run dev` of this repository do not know your other HUDs: check such a HUD on the site.
 
 ## What is refused
 
@@ -113,7 +115,7 @@ Un HUD est ce qui s'affiche par-dessus un jeu : barre de vie, dialogue, mini-car
 [GripForge](https://gripforge.ai), un HUD est **toujours un composant React dans un ZIP**. Ce dépôt en donne deux, prêts à
 importer : `huds/empty` (le plus petit possible, pour commencer) et `huds/health-bar` (un exemple commenté).
 
-> L'import des HUD ouvre avec la prochaine version de GripForge. Vous pouvez déjà écrire et voir le vôtre ici.
+> Importez votre HUD sur GripForge (catégorie HUD). Un HUD peut utiliser d'autres HUD publiés : voir « Utiliser un autre HUD ».
 
 **Sans rien installer** : téléchargez un ZIP, changez les fichiers, recompressez le dossier, importez-le sur GripForge
 (catégorie HUD). GripForge le contrôle et le construit pour vous.
@@ -146,9 +148,11 @@ tous les écrans.
 **Ce qui est refusé** : un ZIP sans `passport.json` ni `index.tsx`, des images seules, un paquet hors de la liste
 ci-dessus, le réseau, la mémoire du navigateur, `eval`, les fichiers distants.
 
-**Utiliser un autre HUD.** Si son auteur a écrit `"library": true`, ajoutez-le dans `uses` par
+**Utiliser un autre HUD.** Tout HUD publié (ou de votre workspace) s'utilise : ajoutez-le dans `uses` par
 l'UUID de son asset, avec un nom court : `"bars": { "asset": "UUID", "version": "^1" }`, puis `import { Gauge } from 'bars'`.
-Il n'est jamais recopié dans votre ZIP ; le jeu doit l'avoir aussi. Ce dépôt ne
+Il n'est jamais recopié dans votre ZIP : à la construction, GripForge pose sa version exacte dans `hud_modules/` (comme
+`node_modules`) et l'intègre à votre HUD ; le jeu n'a besoin de rien d'autre. Un import non déclaré dans `uses` fait échouer
+la construction ; la version reste figée jusqu'à « Mettre à jour » sur le site. Ce dépôt ne
 connaît pas vos autres HUD : vérifiez sur le site.
 
 ## License

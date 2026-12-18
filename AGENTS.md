@@ -23,7 +23,7 @@ This repository holds HUDs for GripForge. A HUD is **always a React component in
 7. Imports: relative files, and only the packages listed in `ALLOWED` of `scripts/check.mjs`.
 8. No network, storage, `eval`, or access to the page around. Images, fonts and sounds live in the folder.
 9. `preview.json` has at least one scenario that shows the HUD alive.
-- **Another HUD**: only if its `kits.hud.library` is `true`; declare it in `kits.hud.uses` as `"<short name>": { "asset": "<UUID of its asset>", "version": "^1" }`, import it by that short name, never copy its code. Never invent a UUID: ask for it.
+- **Another HUD**: any published HUD; declare it in `kits.hud.uses` as `"<short name>": { "asset": "<UUID of its asset>", "version": "^1" }`, import it by that short name, never copy its code (the build bundles it from `hud_modules/`; never write that folder). Never invent a UUID: ask for it.
 - **Names shown by the studio**: fill `studio` (`elements`, `scenarios`, `settings`, optional `help`) in each `i18n` file.
 
 ## Before you finish
