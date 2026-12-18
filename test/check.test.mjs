@@ -27,6 +27,7 @@ for (const [title, change, expected] of [
 	['no component', (folder) => rmSync(join(folder, 'index.tsx')), /index\.tsx is missing/],
 	['component not exported', (folder) => writeFileSync(join(folder, 'index.tsx'), 'export function Other() { return null }'), /"MyHud" is not exported/],
 	['package not allowed', source("import _ from 'lodash'"), /index\.tsx:2: the package "lodash"/],
+	['unknown styleguide component', source("import { GFNothing } from '@gripforgeai/styleguide'"), /index\.tsx:2: the styleguide has no "GFNothing"/],
 	['network', source("fetch('/x')"), /index\.tsx:2: .*network/],
 	['storage', source('localStorage.clear()'), /keeps no data/],
 	['remote image', source("export const logo = <img src='https://example.com/a.png' />"), /no remote address/]

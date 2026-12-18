@@ -1,1 +1,38 @@
-{ "health": "Vie", "drink": ["Boire ({count} potion)", "Boire ({count} potions)"] }
+{
+  "health": "Vie",
+  "drink": [
+    "Boire ({count} potion)",
+    "Boire ({count} potions)"
+  ],
+  "studio": {
+    "elements": {
+      "panel": "Panneau",
+      "meter": "Barre de vie",
+      "drink": "Bouton des potions"
+    },
+    "settings": {
+      "position": "Position",
+      "size": "Taille",
+      "label": "Titre",
+      "color": "Couleur",
+      "health": "Vie",
+      "max": "Vie maximale",
+      "potions": "Potions",
+      "--health-panel": "Fond du panneau"
+    },
+    "help": {
+      "position": "Coin de l’écran.",
+      "size": "Échelle de la barre.",
+      "label": "Une clé de i18n/<langue>.json, ou un texte.",
+      "color": "Couleur de la barre.",
+      "health": "Vie actuelle, envoyée par le jeu.",
+      "max": "Vie maximale.",
+      "potions": "Potions restantes.",
+      "--health-panel": "Fond du panneau."
+    },
+    "scenarios": {
+      "wounded": "Blessé",
+      "full": "Vie pleine"
+    }
+  }
+}

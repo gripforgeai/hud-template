@@ -1,1 +1,28 @@
-{ "health": "Health", "drink": ["Drink ({count} potion)", "Drink ({count} potions)"] }
+{
+  "health": "Health",
+  "drink": [
+    "Drink ({count} potion)",
+    "Drink ({count} potions)"
+  ],
+  "studio": {
+    "elements": {
+      "panel": "Panel",
+      "meter": "Health bar",
+      "drink": "Potion button"
+    },
+    "settings": {
+      "position": "Position",
+      "size": "Size",
+      "label": "Title",
+      "color": "Color",
+      "health": "Health",
+      "max": "Maximum health",
+      "potions": "Potions",
+      "--health-panel": "Panel background"
+    },
+    "scenarios": {
+      "wounded": "Wounded",
+      "full": "Full health"
+    }
+  }
+}

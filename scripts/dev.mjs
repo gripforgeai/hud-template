@@ -7,6 +7,20 @@ import { build } from 'esbuild'
 import { checkHud } from './check.mjs'
 import { filesOf, hudNames, readJson, root } from './huds.mjs'
 
+/** The styleguide of the page, on the same React as the HUD: the game gives it the same way. */
+const styleguide = {
+	name: 'styleguide',
+	setup({ onResolve, onLoad }) {
+		onResolve({ filter: /^@gripforgeai\/styleguide$/ }, () => ({ path: 'styleguide', namespace: 'styleguide' }))
+		onLoad({ filter: /.*/, namespace: 'styleguide' }, () => ({
+			contents: `import * as React from 'react'
+import { components } from './styleguide/ui.mjs'
+module.exports = components({ React })`,
+			resolveDir: root
+		}))
+	}
+}
+
 const names = hudNames()
 const first = process.argv[2] ?? 'health-bar'
 if (!names.includes(first)) throw new Error(`No HUD named "${first}" in huds/: ${names.join(', ')}`)
@@ -37,6 +51,7 @@ start(Hud, ${JSON.stringify({ hud: passport.kits.hud, texts, scenarios: preview.
 			loader: 'tsx'
 		},
 		bundle: true,
+		plugins: [styleguide],
 		write: false,
 		outdir: 'out',
 		format: 'iife',

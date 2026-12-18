@@ -1,13 +1,17 @@
 {
   "id": "example.hud.health",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "source": { "license": "MIT", "author": { "name": "Your name" } },
   "compat": { "react": "^19", "core.webui": "^1" },
   "kits": {
     "hud": {
+      "design": "styleguide",
       "export": "HealthBar",
       "layer": "hud",
       "placement": "free",
+      "uses": {
+        "@gripforgeai/styleguide": { "asset": "00000000-0000-4000-8000-0000000c0003", "version": "^2" }
+      },
       "props": {
         "position": { "type": "enum", "values": ["bottom-left", "bottom-right", "top-left", "top-right"], "default": "bottom-left", "description": "Corner of the screen." },
         "size": { "type": "number", "default": 1, "min": 0.5, "max": 2, "step": 0.1, "description": "Scale of the bar." },

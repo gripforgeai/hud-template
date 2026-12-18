@@ -6,7 +6,10 @@ import { pathToFileURL } from 'node:url'
 import { filesOf, hudNames, readJson, root } from './huds.mjs'
 
 /** Packages GripForge provides. Any other one is refused at import. */
-export const ALLOWED = ['clsx', 'd3-ease', 'd3-scale', 'd3-shape', 'lucide-react', 'motion', 'react', 'react-colorful', 'zustand']
+export const ALLOWED = ['clsx', 'd3-ease', 'd3-scale', 'd3-shape', 'lucide-react', 'motion', 'react', 'react-colorful', 'zustand', '@gripforgeai/styleguide']
+
+/** What the styleguide gives: an unknown name is refused at import. */
+const STYLEGUIDE = new Set([...readFileSync(join(root, 'styleguide/index.d.ts'), 'utf8').matchAll(/export declare (?:const|function) (\w+)/g)].map((one) => one[1]))
 
 const TYPES = ['string', 'number', 'integer', 'boolean', 'enum', 'color', 'asset', 'action', 'list', 'object']
 const LAYERS = ['hud', 'menu', 'loading', 'overlay']
@@ -67,6 +70,13 @@ export function checkHud(folder) {
 
 	for (const file of files.filter((one) => /\.(?:tsx?|jsx?|css)$/.test(one))) {
 		const lines = withoutComments(readFileSync(join(folder, file), 'utf8')).split('\n')
+		const code = lines.join('\n')
+		for (const { 1: list, index } of code.matchAll(/import\s*\{([^}]*)\}\s*from\s*['"]@gripforgeai\/styleguide['"]/g)) {
+			const at = `${file}:${code.slice(0, index).split('\n').length}`
+			if (!hud.uses?.['@gripforgeai/styleguide']) errors.push(`${at}: declare "uses": { "@gripforgeai/styleguide": { "asset": "00000000-0000-4000-8000-0000000c0003", "version": "^2" } } in kits.hud of passport.json`)
+			for (const one of list.split(',').map((part) => part.trim().split(/\s+as\s+/)[0]).filter((name) => name && !name.startsWith('type ')))
+				if (!STYLEGUIDE.has(one)) errors.push(`${at}: the styleguide has no "${one}" (see styleguide/index.d.ts)`)
+		}
 		lines.forEach((line, index) => {
 			const at = `${file}:${index + 1}`
 			for (const [pattern, reason] of CLOSED) if (pattern.test(line)) errors.push(`${at}: ${reason}`)

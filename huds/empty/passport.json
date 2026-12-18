@@ -1,13 +1,17 @@
 {
   "id": "example.hud.empty",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "source": { "license": "MIT", "author": { "name": "Your name" } },
   "compat": { "react": "^19", "core.webui": "^1" },
   "kits": {
     "hud": {
+      "design": "styleguide",
       "export": "MyHud",
       "layer": "hud",
       "placement": "free",
+      "uses": {
+        "@gripforgeai/styleguide": { "asset": "00000000-0000-4000-8000-0000000c0003", "version": "^2" }
+      },
       "props": {
         "color": { "type": "color", "default": "#4f8cff", "description": "Color of the edge." }
       },

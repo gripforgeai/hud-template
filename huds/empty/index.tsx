@@ -1,4 +1,5 @@
 // Start here: one component, two inputs. / Commencez ici : un composant, deux entrées.
+import { GFCard } from '@gripforgeai/styleguide';
 import './style.css';
 
 type Props = {
@@ -9,8 +10,10 @@ type Props = {
 
 export function MyHud({ config, values, t }: Props) {
   return (
-    <div data-gf-id="panel" className="my-hud" style={{ borderColor: config.color }}>
-      {t('score')} <strong data-gf-id="score">{values.score}</strong>
+    <div data-gf-id="panel" className="my-hud" style={{ ['--my-color' as string]: config.color }}>
+      <GFCard title={t('score')}>
+        <strong data-gf-id="score">{values.score}</strong>
+      </GFCard>
     </div>
   );
 }
